@@ -39,10 +39,18 @@ def clean_md_text(text: str) -> str:
 
 
 def clip(text: str, max_len: int) -> str:
-    text = text.strip(" ，。；：、-—")
+    text = re.sub(r"\s+", " ", text).strip(" ，。；：、-—")
     if len(text) <= max_len:
         return text
-    return text[: max_len - 1].rstrip(" ，。；：、") + "…"
+    # Smart clause-boundary cut before falling back to hard ellipsis
+    window = text[:max_len]
+    for sep in ("：", ":", "！", "!", "？", "?", "，", ",", " "):
+        pos = window.rfind(sep)
+        if pos >= max(4, int(max_len * 0.55)):
+            cand = window[:pos].strip(" ，。；：、-—")
+            if cand:
+                return cand
+    return text[: max_len - 1].rstrip(" ，。；：、个的了") + "…"
 
 
 def parse_markdown_sections(md: str) -> Tuple[str, List[Dict[str, object]]]:

@@ -135,10 +135,12 @@ def render_card_html(card: Dict[str, object], idx: int, total: int, deck: Dict[s
             f'  <span class="c-swipe">左滑阅读 {svg_icon("arrow-right", 22, "currentColor", 2.1)}</span>'
             '</div>'
         )
+        title_len = len(str(card.get("title", "")))
+        t_cls = "c-cover-title c-cover-title-sm" if title_len >= 13 else "c-cover-title"
         body = (
             '<div class="c-body c-cover-body">'
             '  <div class="c-cover-rule"></div>'
-            f'  <h1 class="c-cover-title">{title}</h1>'
+            f'  <h1 class="{t_cls}">{title}</h1>'
             f'  <p class="c-cover-sub">{subtitle}</p>'
             f'  {stat_block}'
             '</div>'
@@ -159,8 +161,8 @@ def render_card_html(card: Dict[str, object], idx: int, total: int, deck: Dict[s
             )
         body = (
             '<div class="c-body">'
-            f'  <h2 class="c-title">{title}</h2>'
-            f'  <div class="c-point-list">{"".join(rows)}</div>'
+            f'  <h2 class="c-title{" c-title-compact" if len(items) >= 5 else ""}">{title}</h2>'
+            f'  <div class="c-point-list{" c-point-list-compact" if len(items) >= 5 else ""}">{"".join(rows)}</div>'
             '</div>'
         )
         footer = (
@@ -370,12 +372,16 @@ CARD_CSS = r"""
 .c-cover-title {
   font-size: 98px;
   font-weight: 900;
-  line-height: 1.14;
+  line-height: 1.16;
   letter-spacing: -0.03em;
   margin: 0 0 38px;
   color: var(--ink);
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+.c-cover-title-sm {
+  font-size: 76px;
+  line-height: 1.22;
 }
 .c-cover-sub {
   font-size: 36px;
@@ -432,6 +438,10 @@ CARD_CSS = r"""
   flex: 1;
   justify-content: space-evenly;
 }
+.c-title-compact { font-size: 52px; margin-bottom: 30px; }
+.c-point-list-compact .c-point-row { padding: 20px 0; }
+.c-point-list-compact .c-point-head { font-size: 29px; margin-bottom: 6px; }
+.c-point-list-compact .c-point-body { font-size: 24px; line-height: 1.45; }
 .c-point-row {
   display: flex;
   align-items: flex-start;

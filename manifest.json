@@ -1,7 +1,7 @@
 {
   "name": "xhs-card-studio",
   "display_name": "小红书纯白极简知识图卡工厂（bananapai-xhs-cards）",
-  "version": "1.2.0",
+  "version": "1.5.0",
   "description": "面向大众创作者的「一鱼多吃」小红书 3:4 图卡二开引擎：长文一键蒸馏为 4–8 张纯白极简可编辑卡片 JSON + 违禁词/去AI味/大众可读硬门禁 + 零生图 API 直出 1080×1440 高清 PNG（可选同步导出 900×383 公众号封面）。MIT 协议，零重依赖核心。",
   "license": "MIT",
   "author": "zhengycsh",
