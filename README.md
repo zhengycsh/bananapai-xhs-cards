@@ -81,6 +81,8 @@ python scripts/render_xhs_cards.py out/cards.json --caption out/caption.md \
 
 ## 3 套纯白主题（拒绝花哨）
 
+![3 套纯白主题并排对比：editorial-white / slate-graphite / sage-note](docs/themes_comparison.png)
+
 - `editorial-white`（默认）：纯白 `#FFFFFF` + 墨黑 `#111827` + 绯红 `#DC2626` 杂志感单色强调
 - `slate-graphite`：纯白 `#FFFFFF` + 深岩 `#0F172A` + 石墨 `#18181B` 建筑感纯黑白（无缝衔接公众号石墨极简）
 - `sage-note`：纯白 `#FFFFFF` + 墨黑 `#111827` + 黛青 `#0F766E` 清爽教程笔记风

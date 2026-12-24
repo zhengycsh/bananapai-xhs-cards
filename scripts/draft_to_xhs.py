@@ -46,7 +46,7 @@ def clip(text: str, max_len: int) -> str:
 
 
 def parse_markdown_sections(md: str) -> Tuple[str, List[Dict[str, object]]]:
-    lines = md.splitlines()
+    lines = md.lstrip("\ufeff").splitlines()
     doc_title = ""
     sections: List[Dict[str, object]] = []
     cur: Dict[str, object] = {"heading": "开头总览", "bullets": [], "paragraphs": []}
