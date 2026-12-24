@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bananapai-xhs-cards Deck Schema",
+  "type": "object",
+  "required": ["deck_title", "theme", "handle", "cards"],
+  "properties": {
+    "deck_title": { "type": "string", "minLength": 2, "maxLength": 40 },
+    "xhs_title": { "type": "string", "minLength": 2, "maxLength": 20 },
+    "theme": {
+      "type": "string",
+      "enum": ["editorial-white", "slate-graphite", "sage-note"]
+    },
+    "handle": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "footer_note": { "type": "string", "maxLength": 28 },
+    "cards": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["layout", "title", "source_ref"],
+        "properties": {
+          "layout": {
+            "type": "string",
+            "enum": ["cover", "points", "compare", "flow", "verdict"]
+          },
+          "eyebrow": { "type": "string", "maxLength": 22 },
+          "title": { "type": "string", "minLength": 2, "maxLength": 24 },
+          "subtitle": { "type": "string", "maxLength": 48 },
+          "stat": { "type": "string", "maxLength": 14 },
+          "stat_label": { "type": "string", "maxLength": 20 },
+          "note": { "type": "string", "maxLength": 40 },
+          "source_ref": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["head", "body"],
+              "properties": {
+                "icon": { "type": "string" },
+                "head": { "type": "string" },
+                "body": { "type": "string" },
+                "tag": { "type": "string" }
+              }
+            }
+          },
+          "left_label": { "type": "string" },
+          "left_items": { "type": "array", "items": { "type": "string" } },
+          "right_label": { "type": "string" },
+          "right_items": { "type": "array", "items": { "type": "string" } },
+          "verdict_stat": { "type": "string" },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "detail"],
+              "properties": {
+                "title": { "type": "string" },
+                "detail": { "type": "string" },
+                "output": { "type": "string" }
+              }
+            }
+          },
+          "quote": { "type": "string" },
+          "takeaways": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["head", "body"],
+              "properties": {
+                "head": { "type": "string" },
+                "body": { "type": "string" }
+              }
+            }
+          },
+          "cta": { "type": "string" }
+        }
+      }
+    }
+  }
+}
