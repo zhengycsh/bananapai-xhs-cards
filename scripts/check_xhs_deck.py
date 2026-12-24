@@ -16,7 +16,7 @@ from typing import Dict, List, Tuple
 
 
 VALID_THEMES = {"editorial-white", "slate-graphite", "sage-note"}
-VALID_LAYOUTS = {"cover", "points", "compare", "flow", "verdict"}
+VALID_LAYOUTS = {"cover", "points", "compare", "flow", "evidence", "before_after", "verdict"}
 VALID_ICONS = {
     "shield", "clock", "wallet", "check", "x", "zap", "layers", "compass",
     "search", "alert", "target", "book", "trending", "sparkles", "cpu", "arrow-right",
@@ -77,7 +77,7 @@ def scan_text(label: str, text: str, errors: List[str], warnings: List[str]) -> 
 
 def collect_card_strings(card: Dict[str, object]) -> List[Tuple[str, str]]:
     out: List[Tuple[str, str]] = []
-    for k in ("eyebrow", "title", "subtitle", "stat", "stat_label", "note", "left_label", "right_label", "verdict_stat", "quote", "cta"):
+    for k in ("eyebrow", "title", "subtitle", "stat", "stat_label", "note", "left_label", "right_label", "verdict_stat", "quote", "cta", "caption", "before_label", "after_label"):
         v = card.get(k)
         if isinstance(v, str) and v.strip():
             out.append((k, v))
@@ -183,6 +183,14 @@ def check_deck(deck: Dict[str, object], caption: str = "") -> Tuple[List[str], L
             steps = card.get("steps") or []
             if not (2 <= len(steps) <= 5):
                 errors.append(f"[{tag}] flow 布局 steps 需在 2–5 步之间（当前 {len(steps)}）")
+        elif layout == "evidence":
+            if not str(card.get("image_url") or "").strip():
+                errors.append(f"[{tag}] evidence 布局缺少 image_url（必须是真实截图或 data URI）")
+            if not str(card.get("caption") or "").strip():
+                warnings.append(f"[{tag}] evidence 布局建议填写 caption 一句话中文观察")
+        elif layout == "before_after":
+            if not str(card.get("before_image_url") or "").strip() or not str(card.get("after_image_url") or "").strip():
+                errors.append(f"[{tag}] before_after 布局需要同时提供 before_image_url 与 after_image_url")
         elif layout == "verdict":
             if not str(card.get("quote") or "").strip():
                 errors.append(f"[{tag}] verdict 布局缺少 quote 核心金句")

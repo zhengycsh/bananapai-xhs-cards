@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="bananapai-xhs-cards — 小红书图卡与 4 尺寸封面工厂">
+  <rect width="1200" height="380" fill="#FAFAF8"/>
+  <rect x="0" y="0" width="1200" height="5" fill="#111827"/>
+  <line x1="72" y1="92" x2="1128" y2="92" stroke="#E7E5E4" stroke-width="1"/>
+  <line x1="72" y1="312" x2="1128" y2="312" stroke="#E7E5E4" stroke-width="1"/>
+  <rect x="72" y="54" width="44" height="3" fill="#DC2626"/>
+  <text x="128" y="61" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700" fill="#DC2626" letter-spacing="2.4">XHS CARD &amp; COVER STUDIO · v2.0.0</text>
+  <text x="72" y="168" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" font-size="56" font-weight="800" fill="#111827" letter-spacing="-1">小红书图卡与封面工厂</text>
+  <text x="72" y="218" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="400" fill="#4B5563">零生图 API、零错别字，把长文一键拆成 3:4 知识图卡与 4 尺寸双肤色封面</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#374151">
+    <rect x="72" y="246" width="126" height="34" rx="17" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.2"/>
+    <text x="135" y="268" text-anchor="middle">7 种卡片版式</text>
+    <rect x="212" y="246" width="126" height="34" rx="17" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.2"/>
+    <text x="275" y="268" text-anchor="middle">4 尺寸双肤色</text>
+    <rect x="352" y="246" width="126" height="34" rx="17" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.2"/>
+    <text x="415" y="268" text-anchor="middle">转发安全区图</text>
+  </g>
+  <g transform="translate(946, 120)">
+    <rect x="0" y="0" width="144" height="144" rx="18" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
+    <rect x="10" y="10" width="124" height="124" rx="12" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-opacity="0.65"/>
+    <text x="72" y="96" text-anchor="middle" font-family="Noto Serif SC,PingFang SC,Microsoft YaHei,serif" font-size="76" font-weight="700" fill="#DC2626">卡</text>
+  </g>
+  <text x="72" y="344" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5" fill="#78716C" letter-spacing="1.2">1080×1440 · 900×383 · #CE556C FEATHER · ZERO AI GEN · MIT</text>
+  <text x="1128" y="344" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5" fill="#78716C" letter-spacing="1.2">github.com/zhengycsh/bananapai-xhs-cards</text>
+</svg>

@@ -1,96 +1,148 @@
-# bananapai-xhs-cards
+<p align="center">
+  <img src="./docs/readme-cover.svg" alt="小红书图卡与 4 尺寸封面工厂" width="100%">
+</p>
 
-> **小红书纯白极简知识图卡工厂（Skill ID: `xhs-card-studio` · v1.0.0 · MIT）**
->
-> **1 篇长文 → 4–8 张 `1080×1440` 高清纯白 3:4 知识图卡 + 可编辑 `cards.json` + 小红书文案 + 违禁词/去 AI 味门禁 + 可选 `900×383` 公众号封面**。
-> **零生图 API · 零中文错别字 · 零系统 Emoji · 零重依赖核心。**
+<p align="center">
+  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v2.0.0-DC2626?style=flat-square"></a>
+  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square"></a>
+  <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-standard-4B5563?style=flat-square"></a>
+  <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-374151?style=flat-square">
+</p>
 
-![bananapai-xhs-cards 6 张纯白 3:4 图卡与公众号封面实测预览](docs/deck_preview.png)
+<p align="center">
+  <strong>中文</strong> · <a href="./README.en.md">English</a> ·
+  <a href="#封面与图卡效果">效果预览</a> ·
+  <a href="#快速安装">快速安装</a> ·
+  <a href="#直接这样用">直接这样用</a> ·
+  <a href="#仓库结构">仓库结构</a>
+</p>
 
----
+> 用生图模型直接画中文知识图卡，十张里有八张字是歪的、边角糊成一片。这个仓库不调任何生图接口，直接用排版代码把长文拆成清晰的 3:4 纯白图卡，再顺手生成四尺寸双肤色封面。
 
-## 为什么做这个二开？（直击痛点）
+无论是长文做「一鱼多吃」发小红书，还是给公众号导出一张不会被微信聊天裁坏文字的 `900×383` 主封面，都可以先跑一遍确定性校验，再出高清 PNG。
 
-市面上的小红书图卡 Skill 通常有两个毛病：**要么强制调用生图模型画中文（错字多、字体漂移、改一个字要重抽），要么拆成十几个子 Skill + 62 种花哨模板（Token 暴涨、审美翻车）**。
+<p align="center">
+  <img src="./docs/workflow_xhs.gif" alt="图卡与封面生成流程动画" width="100%">
+</p>
 
-`bananapai-xhs-cards` 在调研 [`JimLiu/baoyu-skills`](https://github.com/JimLiu/baoyu-skills) 与 [`SpaceZephyr/creator-buddy`](https://github.com/SpaceZephyr/creator-buddy) 后进行了聚焦重构（零拷贝任何第三方源码，详见 [ATTRIBUTION.md](ATTRIBUTION.md)）：
+## 封面与图卡效果
 
-| 维度 | 上游常见方案 | `bananapai-xhs-cards`（本二开） |
+![4 尺寸粉底羽化封面与 1:1 转发安全区校验图](./docs/cover_safe_zone.png)
+
+![3:4 纯白极简小红书图卡整套预览](./docs/deck_preview.png)
+
+![三套纯白浅色主题对照：绯红杂志白 / 石墨建筑白 / 黛青笔记白](./docs/themes_comparison.png)
+
+## 7 种版式与 4 种封面尺寸
+
+| 模块 | 支持能力 | 解决的具体问题 |
 | :--- | :--- | :--- |
-| **出图引擎** | 强制 AI 生图 API / 内置 `image_gen` | **确定性 HTML/SVG → Playwright `1080×1440` PNG**（零 API、零错字、秒级重出） |
-| **可编辑性** | 位图成品，改错别字只能重抽 | **`cards.json` 全结构可编辑**，改字秒刷新全部主题与封面 |
-| **视觉审美** | 12 种卡通涂鸦 / 紫绿霓虹 / 62 套混杂风格 | **3 套纯白 `#FFFFFF` 杂志极简主题**（绯红 / 石墨 / 黛青），无渐变、无 Emoji、线性 SVG 图标 |
-| **Skill 复杂度** | 拆碎成 8–10 个子 Skill 或 900+ 文件大仓 | **1 个聚焦 Skill + 3 个清晰脚本**，一鱼多吃闭环 |
-| **质量门禁** | 仅靠 Prompt 提醒 | **`check_xhs_deck.py` 硬拦截**：标题 ≤20 字、广告法/极限词、AI 连接词、黑话、0 Emoji、原文 `source_ref` 溯源 |
-| **跨平台复用** | 只服务单平台 | 支持 `--wechat-cover` **同一份 JSON 同步导出 `900×383` 公众号封面** |
+| 图卡版式 | `cover` / `points` / `compare` / `flow` / `evidence` / `before_after` / `verdict` | 除了清单和步骤，还能直接放真实界面截图与改前改后上下对比 |
+| 中文防孤字 | `balance_cjk_title()` 自动语义断行 + `text-wrap: balance` | 封面最后一行不会孤零零掉一个字 |
+| 硬门禁检查 | 标题 ≤20 字、零系统 Emoji、广告法词与高频 AI 连接词拦截、每卡必带 `source_ref` | 少踩违规词，防止蒸馏时凭空编造结论 |
+| 封面工厂 | `pink-feather`（`#CE556C` 四边羽化）与 `pure-white` 双皮肤，`900×383` / `200×200` / `1080×1260` / `1080×1920` | 附带 `1:1` 转发安全区叠加图，发群聊不裁主标题 |
+| GIF 压制 | 两遍 FFmpeg `1.0x` 原速，`440–480px / 8–10fps` | 给教程图卡或公众号配一张清晰不抽搐的小动图 |
 
-## 目录结构
+## 快速安装
+
+把这句话发给你的 Agent：
+
+```text
+帮我安装这个 skill：https://github.com/zhengycsh/bananapai-xhs-cards
+```
+
+或者用 `skills` CLI 安装：
+
+```bash
+npx skills add zhengycsh/bananapai-xhs-cards
+```
+
+<details>
+<summary><strong>实拍图证（evidence / before_after）JSON 示例</strong></summary>
+
+```json
+{
+  "layout": "before_after",
+  "title": "同一段文案改前改后",
+  "before_image_url": "./shots/old.png",
+  "before_label": "改前",
+  "after_image_url": "./shots/new.png",
+  "after_label": "改后",
+  "source_ref": "第 3 节实测截图"
+}
+```
+
+</details>
+
+<details>
+<summary><strong>可选依赖说明</strong></summary>
+
+- JSON 蒸馏、硬门禁校验和互动 HTML 预览：**零第三方依赖**（只需 Python 3.9+）。
+- 导出 PNG 图卡与封面：`pip install playwright && playwright install chromium`。
+- 压制 GIF：本机安装 `ffmpeg` 并加入 `PATH`。
+
+</details>
+
+## 直接这样用
+
+| 你说 | 会发生什么 |
+| :--- | :--- |
+| `把这篇文章拆成 6 张小红书纯白 3:4 图卡，检查完违禁词再给我导出高清图。` | 生成 `cards.json` → 跑 `check_xhs_deck.py` → 输出互动预览 HTML 与 `1080×1440` PNG |
+| `做一套粉底羽化封面：1400元账单 / 砍掉4个会员 / 只留这1个，顺便检查 1:1 转发会不会裁字。` | 生成 4 尺寸 PNG 和一张叠加 `383×383` 虚线框的安全区检查图 |
+
+手动运行示例：
+
+```bash
+python scripts/draft_to_xhs.py assets/sample_article.md -o out/cards.json --handle "@demo"
+python scripts/check_xhs_deck.py out/cards.json
+python scripts/render_xhs_cards.py out/cards.json -o out/preview.html --export-png out/pngs --wechat-cover out/wx_cover.png
+python scripts/render_cover.py --line "1400元账单" --line "砍掉4个会员" --line "只留这1个" --skin pink-feather --sizes 900x383,200x200,1080x1260,1080x1920 --out-dir out/covers --safe-zone-guide out/cover_safe_zone.png
+```
+
+## 常见问题与边界
+
+**它不管什么？**
+- 本地违禁词检查只是确定性规则过滤，不能替代小红书或微信平台的官方审核。
+- 不内置任何 AI 生图 API，也不提供自动群发或绕过平台风控的脚本。
+
+**本地怎么跑测试？**
+```bash
+python -m unittest discover -s tests -v
+```
+
+## 仓库结构
+
+<details>
+<summary><strong>展开查看完整目录</strong></summary>
 
 ```text
 bananapai-xhs-cards/
-├── SKILL.md                         # 总控入口：触发边界、5 条硬铁律、4 步流水线
-├── manifest.json                    # Agent Skills / WorkBuddy / OpenClaw 兼容清单
-├── ATTRIBUTION.md                   # 完整二开溯源（借鉴 / 砍掉 / 新增）
-├── references/
-│   ├── card_design_tokens.md        # 3 套纯白主题 Token + 5 种卡片布局规范
-│   ├── xhs_copy_formula.md          # 小红书标题/正文/标签与去 AI 味公式
-│   └── banned_words.md              # 广告法/平台敏感词/AI 连接词/工程师黑话表
+├── SKILL.md
+├── VERSION / CHANGELOG.md / LICENSE
+├── manifest.json / agents/openai.yaml
 ├── assets/
-│   ├── cards.example.json           # 6 张泛科技大众主题示范 JSON（可直接试跑）
-│   └── cards.schema.json            # 严格 JSON Schema
-└── scripts/
-    ├── draft_to_xhs.py              # 长文 Markdown → cards.json + caption.md 骨架
-    ├── check_xhs_deck.py            # 零依赖硬门禁质检（0 ERROR 才放行）
-    └── render_xhs_cards.py          # 生成纯白预览 HTML + 可选批量导出 PNG / 公众号封面
+│   ├── cards.schema.json              # 7 种卡片版式 Schema
+│   ├── cards.example.json
+│   └── sample_article.md              # 端到端测试样例长文
+├── references/
+│   ├── chart_taxonomy.md              # 版式选型表
+│   ├── card_design_tokens.md
+│   ├── xhs_copy_formula.md
+│   └── banned_words.md
+├── scripts/
+│   ├── draft_to_xhs.py                # 长文 Markdown → cards.json
+│   ├── check_xhs_deck.py              # 违禁词 / Emoji / 溯源门禁
+│   ├── render_xhs_cards.py            # HTML 预览与 1080×1440 PNG 渲染
+│   ├── render_cover.py                # 双肤色 4 尺寸封面 + 1:1 安全区图
+│   └── gif_compress.py                # 两遍 FFmpeg 1.0x 原速 GIF 压制
+├── docs/                              # 封面 SVG、工作流 GIF、安全区与图卡预览
+└── tests/test_xhs_cards.py
 ```
 
-## 快速开始（30 秒跑通示范组图）
+</details>
 
-```bash
-# 1. 质检示范 JSON
-python scripts/check_xhs_deck.py assets/cards.example.json
+## 同系列工具与协议
 
-# 2. 零依赖生成互动纯白 HTML 预览页（浏览器打开即可实时切换 3 套主题）
-python scripts/render_xhs_cards.py assets/cards.example.json -o out/preview_xhs.html
+搭配使用：[bananapai-radar](https://github.com/zhengycsh/bananapai-radar)（找选题）· [bananapai-creator-rules](https://github.com/zhengycsh/bananapai-creator-rules)（5 条写作规则与词库）· [bananapai-gzh-writer](https://github.com/zhengycsh/bananapai-gzh-writer)（写公众号）· [bananapai-video-factory](https://github.com/zhengycsh/bananapai-video-factory)（2K 竖屏短视频）· [bananapai-creator-ops](https://github.com/zhengycsh/bananapai-creator-ops)（人设、契约与复盘）。
 
-# 3. 批量导出 1080×1440 高清 PNG + 900×383 公众号封面（需 Playwright）
-pip install playwright && playwright install chromium
-python scripts/render_xhs_cards.py assets/cards.example.json -o out/preview_xhs.html \
-  --export-png out/png --wechat-cover out/wechat_cover_900x383.png
-```
-
-把自己的长文 Markdown 转成小红书图卡：
-
-```bash
-python scripts/draft_to_xhs.py my_article.md -o out/cards.json --caption-out out/caption.md \
-  --handle "@你的账号名" --theme editorial-white
-python scripts/check_xhs_deck.py out/cards.json --caption out/caption.md
-python scripts/render_xhs_cards.py out/cards.json --caption out/caption.md \
-  -o out/preview_xhs.html --export-png out/png
-```
-
-## 5 种内置纯白卡片布局
-
-| `layout` | 适用页面 | 视觉结构 |
-| :--- | :--- | :--- |
-| `cover` | 第 01 张封面钩子 | 角标 + 巨型标题（≤18 字）+ 一句话副标 + 核心反差大数字 + 账号名（仅首页） |
-| `points` | 要点 / 清单 / 避坑 | 页码 + 标题 + 3–5 条编号清单（线性 SVG 图标 + 粗体短词 + 一句话解释） |
-| `compare` | 误区 vs 真相 / 横评 | 上下双块强反差（旧做法灰底 `×` vs 新做法白底单色 accent `✓`）+ 底部结论数字条 |
-| `flow` | 操作步骤 / 工作流 | 竖向时间轴节点 `1 → 2 → 3 → 4` + 动作标题 + 交付物标签 + 一句说明 |
-| `verdict` | 末页收口 / 收藏卡 | 醒目金句引述框 + 2 列行动速查格 + 克制互动收口句 |
-
-## 3 套纯白主题（拒绝花哨）
-
-![3 套纯白主题并排对比：editorial-white / slate-graphite / sage-note](docs/themes_comparison.png)
-
-- `editorial-white`（默认）：纯白 `#FFFFFF` + 墨黑 `#111827` + 绯红 `#DC2626` 杂志感单色强调
-- `slate-graphite`：纯白 `#FFFFFF` + 深岩 `#0F172A` + 石墨 `#18181B` 建筑感纯黑白（无缝衔接公众号石墨极简）
-- `sage-note`：纯白 `#FFFFFF` + 墨黑 `#111827` + 黛青 `#0F766E` 清爽教程笔记风
-
-## 安装到你的 Agent
-
-将本目录克隆或复制到 Agent 的 `skills/` 目录（如 `~/.agents/skills/xhs-card-studio` 或 `.claude/skills/xhs-card-studio`）即可自动识别触发。
-
-## 协议
-
-MIT License · Copyright (c) 2026 zhengycsh。详见 [LICENSE](LICENSE) 与 [ATTRIBUTION.md](ATTRIBUTION.md)。
+MIT License · Copyright (c) 2026 zhengycsh。理念参考详见 [ATTRIBUTION.md](./ATTRIBUTION.md)。

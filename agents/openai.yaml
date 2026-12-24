@@ -1,0 +1,4 @@
+interface:
+  display_name: "小红书图卡与封面工厂"
+  short_description: "纯白 3:4 知识图卡、实拍图证对比、4 尺寸双肤色公众号封面与安全区校验"
+  default_prompt: "帮我用 xhs-card-studio 把这篇长文拆成 6 张纯白 3:4 小红书图卡，再同时导出一张 900x383 粉底羽化公众号封面和 1:1 转发安全区检查图。"

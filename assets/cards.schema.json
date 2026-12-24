@@ -22,7 +22,7 @@
         "properties": {
           "layout": {
             "type": "string",
-            "enum": ["cover", "points", "compare", "flow", "verdict"]
+            "enum": ["cover", "points", "compare", "flow", "evidence", "before_after", "verdict"]
           },
           "eyebrow": { "type": "string", "maxLength": 22 },
           "title": { "type": "string", "minLength": 2, "maxLength": 24 },
@@ -73,7 +73,13 @@
               }
             }
           },
-          "cta": { "type": "string" }
+          "cta": { "type": "string" },
+          "image_url": { "type": "string" },
+          "caption": { "type": "string" },
+          "before_image_url": { "type": "string" },
+          "before_label": { "type": "string" },
+          "after_image_url": { "type": "string" },
+          "after_label": { "type": "string" }
         }
       }
     }

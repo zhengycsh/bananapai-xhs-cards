@@ -96,6 +96,25 @@ def e(val: object) -> str:
     return html.escape(str(val or ""))
 
 
+def balance_cjk_title(raw: object, max_line: int = 10) -> str:
+    """Insert natural soft break to prevent orphan 1-char last lines in Chinese card titles."""
+    txt = str(raw or "").strip()
+    if len(txt) <= max_line or "\n" in txt:
+        return e(txt)
+    # Prefer breaking at Chinese punctuation near the middle
+    mid = len(txt) // 2
+    best = -1
+    for i in range(max(2, mid - 3), min(len(txt) - 2, mid + 4)):
+        if txt[i] in "：，、！？；":
+            best = i + 1
+            break
+    if best == -1 and len(txt) > max_line + 1:
+        best = mid
+    if best > 0 and len(txt) - best >= 2:
+        return f"{e(txt[:best])}<br>{e(txt[best:])}"
+    return e(txt)
+
+
 def render_card_html(card: Dict[str, object], idx: int, total: int, deck: Dict[str, object]) -> str:
     layout = str(card.get("layout", "points"))
     eyebrow = e(card.get("eyebrow", ""))
@@ -137,10 +156,11 @@ def render_card_html(card: Dict[str, object], idx: int, total: int, deck: Dict[s
         )
         title_len = len(str(card.get("title", "")))
         t_cls = "c-cover-title c-cover-title-sm" if title_len >= 13 else "c-cover-title"
+        balanced_t = balance_cjk_title(card.get("title", ""), max_line=8 if title_len < 13 else 10)
         body = (
             '<div class="c-body c-cover-body">'
             '  <div class="c-cover-rule"></div>'
-            f'  <h1 class="{t_cls}">{title}</h1>'
+            f'  <h1 class="{t_cls}">{balanced_t}</h1>'
             f'  <p class="c-cover-sub">{subtitle}</p>'
             f'  {stat_block}'
             '</div>'
@@ -225,6 +245,55 @@ def render_card_html(card: Dict[str, object], idx: int, total: int, deck: Dict[s
             '<div class="c-body">'
             f'  <h2 class="c-title">{title}</h2>'
             f'  <div class="c-flow-list">{"".join(rows)}</div>'
+            '</div>'
+        )
+        footer = (
+            '<div class="c-foot">'
+            f'  <span class="c-meta">{deck_title}</span>'
+            f'  <span class="c-swipe">{svg_icon("arrow-right", 22, "currentColor", 2.0)}</span>'
+            '</div>'
+        )
+    elif layout == "evidence":
+        img_url = e(card.get("image_url", ""))
+        cap = e(card.get("caption", ""))
+        note = e(card.get("note", ""))
+        body = (
+            '<div class="c-body">'
+            f'  <h2 class="c-title">{title}</h2>'
+            '  <div class="c-ev-frame">'
+            f'    <img src="{img_url}" alt="{cap or title}" />'
+            '  </div>'
+            f'  <p class="c-ev-cap">{cap}</p>'
+            f'  {f"<div class=\"c-ev-note\">{note}</div>" if note else ""}'
+            '</div>'
+        )
+        footer = (
+            '<div class="c-foot">'
+            f'  <span class="c-meta">{deck_title}</span>'
+            f'  <span class="c-swipe">{svg_icon("arrow-right", 22, "currentColor", 2.0)}</span>'
+            '</div>'
+        )
+    elif layout == "before_after":
+        b_url = e(card.get("before_image_url", ""))
+        a_url = e(card.get("after_image_url", ""))
+        b_lbl = e(card.get("before_label", "改前"))
+        a_lbl = e(card.get("after_label", "改后"))
+        note = e(card.get("note", ""))
+        body = (
+            '<div class="c-body">'
+            f'  <h2 class="c-title c-title-compact">{title}</h2>'
+            '  <div class="c-ba-stack">'
+            '    <div class="c-ba-card c-ba-before">'
+            f'      <div class="c-ba-tag">{b_lbl}</div>'
+            f'      <img src="{b_url}" alt="{b_lbl}" />'
+            '    </div>'
+            f'    <div class="c-cmp-arrow">{svg_icon("arrow-down", 26, "var(--accent)", 2.2)}</div>'
+            '    <div class="c-ba-card c-ba-after">'
+            f'      <div class="c-ba-tag c-ba-tag-after">{a_lbl}</div>'
+            f'      <img src="{a_url}" alt="{a_lbl}" />'
+            '    </div>'
+            '  </div>'
+            f'  {f"<div class=\"c-ev-note\">{note}</div>" if note else ""}'
             '</div>'
         )
         footer = (
@@ -816,6 +885,85 @@ CARD_CSS = r"""
   font-weight: 700;
   color: var(--ink_soft);
   line-height: 1.4;
+}
+.c-cover-title, .c-title { text-wrap: balance; }
+.c-ev-frame {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.c-ev-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.c-ev-cap {
+  margin: 26px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--ink);
+}
+.c-ev-note {
+  margin-top: 16px;
+  background: var(--accent_soft);
+  border-left: 6px solid var(--accent);
+  padding: 18px 24px;
+  font-size: 25px;
+  color: var(--ink_soft);
+  line-height: 1.45;
+}
+.c-ba-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+.c-ba-card {
+  flex: 1;
+  min-height: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--surface);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.c-ba-after {
+  background: var(--bg);
+  border: 2px solid var(--line_strong);
+}
+.c-ba-card img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.c-ba-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--ink_soft);
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 6px;
+}
+.c-ba-tag-after {
+  background: var(--accent);
 }
 """
 
