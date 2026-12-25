@@ -1,7 +1,7 @@
 {
   "name": "xhs-card-studio",
   "display_name": "小红书图卡与 4 尺寸封面工厂（bananapai-xhs-cards）",
-  "version": "2.5.0",
+  "version": "3.0.0",
   "description": "面向中文创作者的一鱼多吃图卡与封面工具：长文蒸馏 4–8 张纯白 3:4 图卡（支持实拍图证 evidence 与上下打脸对比 before_after）、均衡中文换行、4 尺寸双肤色封面生成器（#CE556C 粉底羽化 & 纯白极简 + 1:1 转发安全区校验）、2 遍 FFmpeg 1.0x 原速 GIF 压制。MIT 协议，零生图 API。",
   "license": "MIT",
   "author": "zhengycsh",

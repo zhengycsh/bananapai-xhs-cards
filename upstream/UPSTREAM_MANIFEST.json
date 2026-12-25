@@ -1,0 +1,14 @@
+{
+  "policy": "MIT/Apache-2.0 source-level integration; original LICENSE texts preserved verbatim",
+  "sources": [
+    {
+      "slug": "baoyu-skills",
+      "repo": "https://github.com/JimLiu/baoyu-skills",
+      "spdx": "MIT",
+      "commit_sha": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "license_file": "upstream/baoyu-skills/LICENSE",
+      "imported_scope": "baoyu-xhs-images/, baoyu-cover-image/, baoyu-compress-image/",
+      "modifications": "Excluded codex-imagegen execution requirements in our primary workflow; added deterministic HTML/SVG->PNG renderer, ivory-serif theme, 3-skin 4-size cover safe zone, and CTR hook scorer."
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v2.5.0-DC2626?style=flat-square"></a>
+  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v3.0.0-DC2626?style=flat-square"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-standard-4B5563?style=flat-square"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-374151?style=flat-square">
@@ -98,6 +98,10 @@ python scripts/check_xhs_deck.py out/cards.json
 python scripts/render_xhs_cards.py out/cards.json -o out/preview.html --export-png out/pngs --wechat-cover out/wx_cover.png
 python scripts/render_cover.py --line "1400元账单" --line "砍掉4个会员" --line "只留这1个" --skin pink-feather --sizes 900x383,200x200,1080x1260,1080x1920 --out-dir out/covers --safe-zone-guide out/cover_safe_zone.png
 ```
+
+## 已合法整合的上游源码（MIT）
+
+- [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills)（`MIT` · `bf1ff076e2`）：保留 `upstream/baoyu-skills/` 下的 `baoyu-xhs-images/`、`baoyu-cover-image/`、`baoyu-compress-image/` 与原版 `LICENSE`（详见 `upstream/UPSTREAM_MANIFEST.json`）。本仓主流程改为确定性 HTML/SVG→PNG 零生图 API 渲染，并新增 `ivory-serif`、3 肤色 4 尺寸封面安全区与 CTR 钩子打分。
 
 ## 常见问题与边界
 
