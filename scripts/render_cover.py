@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""render_cover.py — 双肤色 4 尺寸封面工厂 + 2.35:1 → 1:1 转发安全区校验图
+"""render_cover.py — v2.5 三肤色画报级 4 尺寸封面工厂 + 2.35:1 → 1:1 转发安全区校验图
 
 支持皮肤：
-- pink-feather（默认）：#CE556C 粉底四边柔和羽化、无边框、三行高对比大字
-- pure-white：#FFFFFF 纯白杂志风、细灰顶线与单色强调条
+- pink-feather（默认）：#C64B63 → #761E31 丝绒羽化粉底、无厚重边框、光学层级排版
+- ivory-editorial（新增）：#FAF8F4 温润棉纸画报、衬线巨字、单点朱红细线
+- pure-white：#FFFFFF 纯白极简备选
 
-支持尺寸（--sizes）：
-- 900x383（公众号主封面 2.35:1）
-- 200x200（转发缩略图 1:1）
-- 1080x1260（移动端信息流 6:7）
-- 1080x1920（竖屏故事 / 视频封面 9:16）
+支持尺寸：900x383（公众号主封面）、200x200（1:1 转发缩略）、1080x1260（信息流 6:7）、1080x1920（竖屏 9:16）
 """
 
 from __future__ import annotations
@@ -44,85 +41,108 @@ def build_cover_html(
     ratio = width / height
     is_square = width <= 260
     is_wide = ratio > 1.8
-    is_tall = ratio < 0.7
 
     if is_square:
-        fs_main = 30
-        pad = 16
-        fs_sub = 0
-        fs_badge = 0
+        fs_main, pad, fs_sub, fs_badge = 31, 14, 0, 0
     elif is_wide:
-        fs_main = 54 if max(len(x) for x in clean_lines) <= 9 else 46
-        pad = 36
-        fs_sub = 17
-        fs_badge = 13
-    elif is_tall:
-        fs_main = 104 if max(len(x) for x in clean_lines) <= 8 else 86
-        pad = 78
-        fs_sub = 34
-        fs_badge = 24
-    else:  # 1080x1260
-        fs_main = 94 if max(len(x) for x in clean_lines) <= 8 else 78
-        pad = 72
-        fs_sub = 30
-        fs_badge = 22
+        fs_main = 56 if max(len(x) for x in clean_lines) <= 9 else 46
+        pad, fs_sub, fs_badge = 34, 16, 12
+    elif ratio < 0.7:
+        fs_main = 108 if max(len(x) for x in clean_lines) <= 8 else 86
+        pad, fs_sub, fs_badge = 76, 32, 22
+    else:
+        fs_main = 96 if max(len(x) for x in clean_lines) <= 8 else 78
+        pad, fs_sub, fs_badge = 70, 29, 21
 
     if skin == "pink-feather":
         bg_css = (
-            "background: radial-gradient(ellipse 84% 82% at 50% 50%, #CE556C 56%, #B84258 84%, #8E2C41 100%);"
+            "background: radial-gradient(ellipse 88% 88% at 50% 44%, #CE556C 0%, #B23E56 62%, #761E31 100%);"
             "color:#FFFFFF;"
         )
         sub_color = "rgba(255,255,255,0.88)"
-        badge_css = "background:rgba(255,255,255,0.18);color:#FFFFFF;border:1px solid rgba(255,255,255,0.35);"
-        accent_line = "background:rgba(255,255,255,0.85);"
-        shadow = "text-shadow:0 2px 12px rgba(90,15,32,0.28);"
-        edge_vignette = (
+        badge_css = "background:rgba(255,255,255,0.14);color:#FFFFFF;border:1px solid rgba(255,255,255,0.34);backdrop-filter:blur(2px);"
+        accent_line = "background:rgba(255,255,255,0.9);"
+        shadow = "text-shadow:0 3px 16px rgba(60,8,22,0.32);"
+        frame = (
             '<div style="position:absolute;inset:0;pointer-events:none;'
-            'box-shadow:inset 0 0 60px 24px rgba(100,24,42,0.45);"></div>'
+            'box-shadow:inset 0 0 70px 26px rgba(68,12,26,0.42);"></div>'
+            '<div style="position:absolute;inset:12px;border:1px solid rgba(255,255,255,0.16);pointer-events:none;"></div>'
         )
-    else:
-        bg_css = "background:#FFFFFF;color:#111827;"
-        sub_color = "#4B5563"
-        badge_css = "background:#F3F4F6;color:#111827;border:1px solid #E5E7EB;"
-        accent_line = "background:#DC2626;"
+        pill_bg, pill_fg = "#FFFFFF", "#8E263D"
+        serif_font = 'Georgia,"Noto Serif SC","Songti SC","PingFang SC",serif'
+    elif skin == "ivory-editorial":
+        bg_css = "background:#FAF8F4;color:#141413;"
+        sub_color = "#57534E"
+        badge_css = "background:transparent;color:#B91C1C;border:1px solid #B91C1C;"
+        accent_line = "background:#B91C1C;"
         shadow = ""
-        edge_vignette = '<div style="position:absolute;top:0;left:0;right:0;height:6px;background:#DC2626;"></div>'
+        frame = (
+            '<div style="position:absolute;top:0;left:0;right:0;height:6px;background:#141413;"></div>'
+            '<div style="position:absolute;inset:14px;border:1px solid #E3DED4;pointer-events:none;"></div>'
+        )
+        pill_bg, pill_fg = "#141413", "#FAF8F4"
+        serif_font = 'Georgia,"Noto Serif SC","Songti SC","PingFang SC",serif'
+    else:
+        bg_css = "background:#FFFFFF;color:#0F1115;"
+        sub_color = "#52525B"
+        badge_css = "background:#F4F4F5;color:#0F1115;border:1px solid #E4E4E7;"
+        accent_line = "background:#C81E1E;"
+        shadow = ""
+        frame = '<div style="position:absolute;top:0;left:0;right:0;height:6px;background:#C81E1E;"></div>'
+        pill_bg, pill_fg = "#0F1115", "#FFFFFF"
+        serif_font = 'Georgia,"Noto Serif SC","PingFang SC",sans-serif'
 
-    lines_html = "".join(
-        f'<div style="font-size:{fs_main}px;font-weight:900;line-height:1.18;letter-spacing:-0.02em;{shadow}">'
-        f'{html.escape(ln)}</div>'
-        for ln in clean_lines
-    )
+    # Optical typographic hierarchy across 3 lines:
+    # Line 1: monumental serif hero (1.08x), Line 2: crisp sans statement (0.86x), Line 3: high-contrast punchline pill (0.82x)
+    rendered_lines = []
+    for idx, ln in enumerate(clean_lines):
+        if idx == 0:
+            rendered_lines.append(
+                f'<div style="font-family:{serif_font};font-size:{int(fs_main*1.06)}px;font-weight:900;'
+                f'line-height:1.12;letter-spacing:-0.025em;{shadow}">{html.escape(ln)}</div>'
+            )
+        elif idx == 2 and not is_square and len(clean_lines) == 3:
+            rendered_lines.append(
+                f'<div style="margin-top:{10 if is_wide else 20}px;display:inline-block;background:{pill_bg};color:{pill_fg};'
+                f'font-size:{int(fs_main*0.74)}px;font-weight:900;line-height:1.15;padding:{5 if is_wide else 12}px {18 if is_wide else 36}px;'
+                f'border-radius:4px;letter-spacing:0.01em;">{html.escape(ln)}</div>'
+            )
+        else:
+            sz_l2 = int(fs_main * (0.70 if (is_wide and len(ln) >= 7) else 0.84))
+            rendered_lines.append(
+                f'<div style="margin-top:{4 if is_wide else 10}px;font-size:{sz_l2}px;font-weight:800;'
+                f'line-height:1.18;letter-spacing:-0.015em;{shadow}">{html.escape(ln)}</div>'
+            )
+    lines_html = "".join(rendered_lines)
+
     badge_html = (
-        f'<div style="display:inline-block;padding:4px 12px;border-radius:999px;font-size:{fs_badge}px;'
-        f'font-weight:700;letter-spacing:.08em;margin-bottom:{14 if is_wide else 28}px;{badge_css}">'
+        f'<div style="display:inline-block;padding:3px 11px;border-radius:2px;font-size:{fs_badge}px;'
+        f'font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:{12 if is_wide else 24}px;{badge_css}">'
         f'{html.escape(badge)}</div>'
         if (badge and fs_badge > 0)
         else ""
     )
     sub_html = (
-        f'<div style="margin-top:{14 if is_wide else 28}px;font-size:{fs_sub}px;font-weight:500;'
-        f'color:{sub_color};line-height:1.45;max-width:{760 if not is_wide else 560}px;">'
+        f'<div style="margin-top:{12 if is_wide else 26}px;font-size:{fs_sub}px;font-weight:500;'
+        f'color:{sub_color};line-height:1.45;letter-spacing:0.02em;max-width:{760 if not is_wide else 560}px;">'
         f'{html.escape(subtitle)}</div>'
         if (subtitle and fs_sub > 0)
         else ""
     )
     safe_overlay = ""
     if show_safe_zone and is_wide:
-        # Center 1:1 crop inside 900x383 -> square width = height = 383px -> x offset = (900-383)/2 = 258.5px
         sq = height
         x0 = (width - sq) / 2
+        bd = "rgba(255,255,255,0.92)" if skin == "pink-feather" else "#B91C1C"
+        bg_ov = "rgba(255,255,255,0.05)" if skin == "pink-feather" else "rgba(185,28,28,0.04)"
         safe_overlay = (
             f'<div style="position:absolute;top:0;left:{x0:.1f}px;width:{sq}px;height:{sq}px;'
-            'border:2.5px dashed rgba(255,255,255,0.92);box-sizing:border-box;pointer-events:none;'
-            'background:rgba(255,255,255,0.06);">'
+            f'border:2px dashed {bd};box-sizing:border-box;pointer-events:none;background:{bg_ov};">'
             '<span style="position:absolute;top:10px;left:50%;transform:translateX(-50%);'
-            'background:rgba(17,24,39,0.86);color:#FFFFFF;font-family:ui-monospace,Consolas,monospace;'
-            'font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;">'
+            'background:rgba(15,17,21,0.86);color:#FFFFFF;font-family:ui-monospace,Consolas,monospace;'
+            'font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;">'
             '1:1 转发安全区 (383×383)</span></div>'
         )
-        if skin != "pink-feather":
-            safe_overlay = safe_overlay.replace("rgba(255,255,255,0.92)", "#DC2626").replace("rgba(255,255,255,0.06)", "rgba(220,38,38,0.05)")
 
     return (
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
@@ -132,9 +152,9 @@ def build_cover_html(
         '</style></head><body>'
         f'<div id="cover" style="position:relative;width:{width}px;height:{height}px;{bg_css}'
         f'display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:{pad}px;">'
-        f'{edge_vignette}'
+        f'{frame}'
         f'{badge_html}'
-        f'<div style="width:{48 if is_wide else 80}px;height:{4 if is_wide else 6}px;{accent_line}margin-bottom:{14 if is_wide else 28}px;border-radius:99px;{"" if not is_square else "display:none;"}"></div>'
+        f'<div style="width:{44 if is_wide else 72}px;height:{3 if is_wide else 5}px;{accent_line}margin-bottom:{12 if is_wide else 24}px;{"" if not is_square else "display:none;"}"></div>'
         f'{lines_html}'
         f'{sub_html}'
         f'{safe_overlay}'
@@ -182,11 +202,11 @@ def render_covers(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="生成双肤色 4 尺寸封面与 1:1 转发安全区校验图")
-    ap.add_argument("--line", action="append", required=True, help="封面大字行（最多 3 行，建议每行 ≤10 字）")
+    ap = argparse.ArgumentParser(description="生成三肤色 4 尺寸画报级封面与 1:1 转发安全区校验图")
+    ap.add_argument("--line", action="append", required=True, help="封面大字行（最多 3 行）")
     ap.add_argument("--subtitle", default="", help="副标题说明（可选）")
     ap.add_argument("--badge", default="", help="顶部小角标（可选）")
-    ap.add_argument("--skin", choices=["pink-feather", "pure-white"], default="pink-feather", help="封面皮肤")
+    ap.add_argument("--skin", choices=["pink-feather", "ivory-editorial", "pure-white"], default="pink-feather", help="封面皮肤")
     ap.add_argument("--sizes", default="900x383", help="逗号分隔尺寸：900x383,200x200,1080x1260,1080x1920")
     ap.add_argument("--out-dir", default="out/covers", help="输出目录")
     ap.add_argument("--safe-zone-guide", default="", help="额外输出 2.35:1 → 1:1 转发安全区叠加图路径")

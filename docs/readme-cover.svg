@@ -1,25 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="bananapai-xhs-cards — 小红书图卡与 4 尺寸封面工厂">
-  <rect width="1200" height="380" fill="#FAFAF8"/>
-  <rect x="0" y="0" width="1200" height="5" fill="#111827"/>
-  <line x1="72" y1="92" x2="1128" y2="92" stroke="#E7E5E4" stroke-width="1"/>
-  <line x1="72" y1="312" x2="1128" y2="312" stroke="#E7E5E4" stroke-width="1"/>
-  <rect x="72" y="54" width="44" height="3" fill="#DC2626"/>
-  <text x="128" y="61" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700" fill="#DC2626" letter-spacing="2.4">XHS CARD &amp; COVER STUDIO · v2.0.0</text>
-  <text x="72" y="168" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" font-size="56" font-weight="800" fill="#111827" letter-spacing="-1">小红书图卡与封面工厂</text>
-  <text x="72" y="218" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="400" fill="#4B5563">零生图 API、零错别字，把长文一键拆成 3:4 知识图卡与 4 尺寸双肤色封面</text>
-  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#374151">
-    <rect x="72" y="246" width="126" height="34" rx="17" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.2"/>
-    <text x="135" y="268" text-anchor="middle">7 种卡片版式</text>
-    <rect x="212" y="246" width="126" height="34" rx="17" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.2"/>
-    <text x="275" y="268" text-anchor="middle">4 尺寸双肤色</text>
-    <rect x="352" y="246" width="126" height="34" rx="17" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.2"/>
-    <text x="415" y="268" text-anchor="middle">转发安全区图</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="bananapai-xhs-cards">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#EFECE6" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="380" fill="#FAF9F6"/>
+  <rect x="670" y="0" width="530" height="380" fill="url(#grid)" opacity="0.72"/>
+  <rect x="0" y="0" width="1200" height="4" fill="#0F1115"/>
+  <line x1="68" y1="84" x2="640" y2="84" stroke="#E5E2DC" stroke-width="1"/>
+  <line x1="68" y1="322" x2="1132" y2="322" stroke="#E5E2DC" stroke-width="1"/>
+  <circle cx="74" cy="54" r="4" fill="#C81E1E"/>
+  <text x="88" y="59" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" fill="#C81E1E" letter-spacing="2.2">XHS CARD &amp; COVER STUDIO · v2.5.0</text>
+  <text x="68" y="160" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,HarmonyOS Sans SC,Microsoft YaHei,sans-serif" font-size="52" font-weight="900" fill="#0F1115" letter-spacing="-1.2">小红书图卡与封面工厂</text>
+  <text x="68" y="210" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,HarmonyOS Sans SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="400" fill="#52525B">零生图 API、零错别字，4 套画报主题与 1:1 转发安全区封面</text>
+  <rect x="68" y="256" width="124" height="32" rx="4" fill="#FFFFFF" stroke="#DCDAD4" stroke-width="1"/><text x="130.0" y="277" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,HarmonyOS Sans SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#27272A">米纸衬线新风</text><rect x="202" y="256" width="124" height="32" rx="4" fill="#FFFFFF" stroke="#DCDAD4" stroke-width="1"/><text x="264.0" y="277" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,HarmonyOS Sans SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#27272A">钩子点击打分</text><rect x="336" y="256" width="154" height="32" rx="4" fill="#FFFFFF" stroke="#DCDAD4" stroke-width="1"/><text x="413.0" y="277" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,HarmonyOS Sans SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#27272A">4 尺寸双肤封面</text>
+  <line x1="670" y1="36" x2="670" y2="310" stroke="#E5E2DC" stroke-width="1" stroke-dasharray="3 4"/>
+  
+  <defs>
+    <radialGradient id="rose" cx="50%" cy="48%" r="70%">
+      <stop offset="0%" stop-color="#C64B63"/><stop offset="68%" stop-color="#A13249"/><stop offset="100%" stop-color="#761E31"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(724, 34)">
+    <g transform="rotate(-9 90 140)">
+      <rect x="20" y="34" width="148" height="198" rx="8" fill="#FAF8F4" stroke="#D6D3CD" stroke-width="1.2"/>
+      <rect x="20" y="34" width="148" height="5" fill="#0F1115"/>
+      <text x="36" y="76" font-family="Georgia,Noto Serif SC,Songti SC,STSong,serif" font-size="18" font-weight="700" fill="#0F1115">别再乱买</text>
+      <rect x="36" y="96" width="112" height="52" fill="#F0EDE7"/>
+      <line x1="36" y1="170" x2="148" y2="170" stroke="#D6D3CD"/>
+      <text x="36" y="198" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="#71717A">02 / COMPARE</text>
+    </g>
+    <g transform="translate(106, 20) rotate(5 80 120)">
+      <rect x="0" y="0" width="154" height="206" rx="8" fill="#FFFFFF" stroke="#0F1115" stroke-width="1.4"/>
+      <rect x="0" y="0" width="154" height="6" fill="#C81E1E"/>
+      <text x="16" y="28" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" font-weight="700" fill="#C81E1E">COVER · 3:4</text>
+      <text x="16" y="68" font-family="Georgia,Noto Serif SC,Songti SC,STSong,serif" font-size="38" font-weight="900" fill="#0F1115">80%</text>
+      <text x="16" y="96" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,HarmonyOS Sans SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="800" fill="#27272A">砍掉重复续费</text>
+      <rect x="16" y="114" width="120" height="4" rx="2" fill="#EFECE6"/>
+      <rect x="16" y="114" width="96" height="4" rx="2" fill="#C81E1E"/>
+      <text x="16" y="188" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9" fill="#71717A">1080 × 1440 PNG</text>
+    </g>
+    <g transform="translate(226, 128)">
+      <rect x="0" y="0" width="184" height="78" rx="6" fill="url(#rose)"/>
+      <rect x="52" y="0" width="80" height="78" fill="none" stroke="#FFFFFF" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+      <text x="92" y="34" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,HarmonyOS Sans SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="900" fill="#FFFFFF">1400元</text>
+      <text x="92" y="54" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,HarmonyOS Sans SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" opacity="0.9">只留这 1 个</text>
+      <text x="92" y="96" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="#71717A">900×383 · 1:1 SAFE</text>
+    </g>
   </g>
-  <g transform="translate(946, 120)">
-    <rect x="0" y="0" width="144" height="144" rx="18" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
-    <rect x="10" y="10" width="124" height="124" rx="12" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-opacity="0.65"/>
-    <text x="72" y="96" text-anchor="middle" font-family="Noto Serif SC,PingFang SC,Microsoft YaHei,serif" font-size="76" font-weight="700" fill="#DC2626">卡</text>
-  </g>
-  <text x="72" y="344" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5" fill="#78716C" letter-spacing="1.2">1080×1440 · 900×383 · #CE556C FEATHER · ZERO AI GEN · MIT</text>
-  <text x="1128" y="344" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5" fill="#78716C" letter-spacing="1.2">github.com/zhengycsh/bananapai-xhs-cards</text>
+  <text x="68" y="352" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5" fill="#71717A" letter-spacing="1.4">1080×1440 · 900×383 · IVORY SERIF · ZERO AI GEN</text>
+  <text x="1132" y="352" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5" fill="#71717A" letter-spacing="1">github.com/zhengycsh/bananapai-xhs-cards</text>
 </svg>

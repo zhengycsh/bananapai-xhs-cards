@@ -59,6 +59,20 @@ THEMES: Dict[str, Dict[str, str]] = {
         "accent_soft": "#F0FDFA",
         "accent_ink": "#FFFFFF",
     },
+    "ivory-serif": {
+        "label": "米纸画报衬线",
+        "bg": "#FAF8F4",
+        "surface": "#F3EFE8",
+        "surface_alt": "#FFFFFF",
+        "ink": "#141413",
+        "ink_soft": "#3D3C38",
+        "muted": "#7A776F",
+        "line": "#E3DED4",
+        "line_strong": "#141413",
+        "accent": "#B91C1C",
+        "accent_soft": "#FCF2F2",
+        "accent_ink": "#FFFFFF",
+    },
 }
 
 ICONS: Dict[str, str] = {
@@ -138,13 +152,17 @@ def render_card_html(card: Dict[str, object], idx: int, total: int, deck: Dict[s
         note = e(card.get("note", "滑看完整清单"))
         stat_block = ""
         if stat:
+            # Architectural hairline editorial metric block with crisp proportional fill bar
             stat_block = (
                 '<div class="c-hero-stat">'
-                f'  <div class="c-stat-num">{stat}</div>'
-                f'  <div class="c-stat-right">'
-                f'    <div class="c-stat-label">{stat_label}</div>'
-                f'    <div class="c-stat-note">{note}</div>'
+                '  <div class="c-stat-top">'
+                f'    <div class="c-stat-num">{stat}</div>'
+                f'    <div class="c-stat-right">'
+                f'      <div class="c-stat-label">{stat_label}</div>'
+                f'      <div class="c-stat-note">{note}</div>'
+                '    </div>'
                 '  </div>'
+                '  <div class="c-stat-track"><div class="c-stat-fill"></div></div>'
                 '</div>'
             )
         # Handle appears ONLY on card 01
@@ -439,45 +457,64 @@ CARD_CSS = r"""
   margin-bottom: 44px;
 }
 .c-cover-title {
+  font-family: Georgia, "Noto Serif SC", "Songti SC", "PingFang SC", serif;
   font-size: 98px;
   font-weight: 900;
-  line-height: 1.16;
-  letter-spacing: -0.03em;
-  margin: 0 0 38px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 36px;
   color: var(--ink);
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 .c-cover-title-sm {
-  font-size: 76px;
+  font-size: 74px;
   line-height: 1.22;
 }
 .c-cover-sub {
-  font-size: 36px;
-  line-height: 1.58;
+  font-size: 35px;
+  line-height: 1.6;
   color: var(--ink_soft);
-  margin: 0 0 88px;
+  margin: 0 0 92px;
   font-weight: 400;
   max-width: 860px;
 }
 .c-hero-stat {
   display: flex;
+  flex-direction: column;
+  gap: 26px;
+  background: transparent;
+  border-top: 2px solid var(--line_strong);
+  border-bottom: 1.5px solid var(--line);
+  padding: 40px 0 36px;
+}
+.c-stat-top {
+  display: flex;
   align-items: center;
-  gap: 38px;
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-left: 8px solid var(--accent);
-  padding: 40px 44px;
+  gap: 40px;
 }
 .c-stat-num {
-  font-family: "DIN Alternate", "Inter", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  font-family: Georgia, "DIN Alternate", "Inter", serif;
   font-variant-numeric: tabular-nums;
-  font-size: 86px;
+  font-size: 94px;
   font-weight: 900;
   color: var(--accent);
-  line-height: 1;
+  line-height: 0.96;
   white-space: nowrap;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
+}
+.c-stat-track {
+  width: 100%;
+  height: 8px;
+  background: var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.c-stat-fill {
+  width: 78%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
 }
 .c-stat-right {
   display: flex;
@@ -723,9 +760,10 @@ CARD_CSS = r"""
   padding: 16px 0 16px 40px;
 }
 .c-quote-block p {
-  font-size: 46px;
+  font-family: Georgia, "Noto Serif SC", "Songti SC", "PingFang SC", serif;
+  font-size: 48px;
   font-weight: 800;
-  line-height: 1.48;
+  line-height: 1.5;
   letter-spacing: -0.015em;
   color: var(--ink);
   margin: 0;

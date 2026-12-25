@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v2.0.0-DC2626?style=flat-square"></a>
+  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v2.5.0-DC2626?style=flat-square"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-standard-4B5563?style=flat-square"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-374151?style=flat-square">
@@ -29,7 +29,7 @@
 
 ![4 尺寸粉底羽化封面与 1:1 转发安全区校验图](./docs/cover_safe_zone.png)
 
-![3:4 纯白极简小红书图卡整套预览](./docs/deck_preview.png)
+![四套浅色画报主题对照：绯红杂志白 / 石墨建筑白 / 黛青笔记白 / 米纸画报衬线](./docs/deck_preview.png)
 
 ![三套纯白浅色主题对照：绯红杂志白 / 石墨建筑白 / 黛青笔记白](./docs/themes_comparison.png)
 

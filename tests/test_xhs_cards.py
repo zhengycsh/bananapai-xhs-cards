@@ -102,6 +102,17 @@ class TestXhsCardsV2(unittest.TestCase):
         for rel in ["VERSION", "CHANGELOG.md", "README.en.md", "agents/openai.yaml", "references/chart_taxonomy.md", "assets/sample_article.md", "docs/readme-cover.svg"]:
             self.assertTrue((ROOT / rel).is_file(), f"Missing {rel}")
 
+    def test_ivory_serif_theme_and_cover_hook_scorer(self):
+        deck = json.loads((ROOT / "assets" / "cards.example.json").read_text(encoding="utf-8-sig"))
+        html_out = render_xhs_cards.build_preview_html(deck, theme_override="ivory-serif")
+        self.assertIn("#FAF8F4", html_out)
+        self.assertIn("c-stat-track", html_out)
+        hook = check_xhs_deck.score_cover_hook(deck)
+        self.assertGreaterEqual(hook["score"], 75)
+        cov = render_cover.build_cover_html(["1400元", "砍掉4个", "只留1个"], skin="ivory-editorial", width=900, height=383, show_safe_zone=True)
+        self.assertIn("#FAF8F4", cov)
+        self.assertIn("1:1 转发安全区", cov)
+
 
 if __name__ == "__main__":
     unittest.main()

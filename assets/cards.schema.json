@@ -8,7 +8,7 @@
     "xhs_title": { "type": "string", "minLength": 2, "maxLength": 20 },
     "theme": {
       "type": "string",
-      "enum": ["editorial-white", "slate-graphite", "sage-note"]
+      "enum": ["editorial-white", "slate-graphite", "sage-note", "ivory-serif"]
     },
     "handle": { "type": "string", "minLength": 1, "maxLength": 24 },
     "footer_note": { "type": "string", "maxLength": 28 },

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 
-VALID_THEMES = {"editorial-white", "slate-graphite", "sage-note"}
+VALID_THEMES = {"editorial-white", "slate-graphite", "sage-note", "ivory-serif"}
 VALID_LAYOUTS = {"cover", "points", "compare", "flow", "evidence", "before_after", "verdict"}
 VALID_ICONS = {
     "shield", "clock", "wallet", "check", "x", "zap", "layers", "compass",
@@ -214,6 +214,33 @@ def check_deck(deck: Dict[str, object], caption: str = "") -> Tuple[List[str], L
     return errors, warnings
 
 
+def score_cover_hook(deck: Dict[str, object]) -> Dict[str, object]:
+    """Local heuristic CTR score (0-100) for card-01 cover + xhs_title; not platform data."""
+    c0 = (deck.get("cards") or [{}])[0]  # type: ignore[index]
+    title = str(c0.get("title") or "")
+    xhs_t = str(deck.get("xhs_title") or "")
+    stat = str(c0.get("stat") or "")
+    score = 0
+    tips: List[str] = []
+    if re.search(r"\d", title + stat):
+        score += 30
+    else:
+        tips.append("封面缺少具体数字锚点")
+    if 4 <= len(title) <= 13:
+        score += 25
+    else:
+        tips.append(f"封面主标 {len(title)} 字，黄金秒扫区间 4–13 字")
+    if re.search(r"省|别|亏|坑|白花|搞懂|误区|对比|真相|只留|砍掉|避开", title + xhs_t):
+        score += 25
+    else:
+        tips.append("缺少利益/痛点/避坑动词")
+    if str(c0.get("subtitle") or "").strip():
+        score += 10
+    if not EMOJI_RE.search(title + xhs_t) and not any(w in title + xhs_t for w in MARKETING_BANNED):
+        score += 10
+    return {"score": score, "tips": tips}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate XHS card deck JSON and optional caption Markdown.")
     parser.add_argument("deck", help="Path to cards.json")
@@ -225,15 +252,18 @@ def main() -> int:
     caption = Path(args.caption).read_text(encoding="utf-8-sig") if args.caption and Path(args.caption).exists() else ""
 
     errors, warnings = check_deck(deck, caption)
+    hook = score_cover_hook(deck)
     if args.json:
-        print(json.dumps({"errors": errors, "warnings": warnings, "passed": len(errors) == 0}, ensure_ascii=False, indent=2))
+        print(json.dumps({"errors": errors, "warnings": warnings, "hook": hook, "passed": len(errors) == 0}, ensure_ascii=False, indent=2))
     else:
         status = "PASS" if not errors else "FAIL"
-        print(f"[{status}] {args.deck} | cards={len(deck.get('cards', []))} | ERROR={len(errors)} | WARN={len(warnings)}")
+        print(f"[{status}] {args.deck} | cards={len(deck.get('cards', []))} | hook_score={hook['score']}/100 | ERROR={len(errors)} | WARN={len(warnings)}")
         for e in errors:
             print(f"  ERROR: {e}")
         for w in warnings:
             print(f"  WARN:  {w}")
+        for t in hook["tips"]:
+            print(f"  HOOK:  {t}")
     return 0 if not errors else 1
 
 
