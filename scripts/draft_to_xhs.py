@@ -259,8 +259,54 @@ def build_caption(deck: Dict[str, object]) -> str:
     )
 
 
+def build_skeleton(md: str, handle: str, theme: str, max_cards: int) -> Dict[str, object]:
+    """生成仅含原文锚点与待重写槽位的空骨架，避免把正则硬切句子误当成品。"""
+    doc_title, sections = parse_markdown_sections(md)
+    cards: List[Dict[str, object]] = [
+        {
+            "layout": "cover",
+            "eyebrow": "[待 Agent 填写：2–6 字栏目签]",
+            "title": "[待 Agent 重写：≤18 字完整反差标题]",
+            "subtitle": "[待 Agent 重写：一句话讲清结果与赌注，禁止省略号]",
+            "hero_stat": "[待填真实数字]",
+            "hero_label": "[待填数字含义]",
+            "source_ref": f"原文标题：{clip(doc_title, 40)}",
+        }
+    ]
+    layout_cycle = ["points", "compare", "flow", "evidence", "points", "points"]
+    body_budget = max(2, min(6, max_cards - 2))
+    for i, sec in enumerate(sections[:body_budget]):
+        raw_items = (sec.get("bullets") or []) + (sec.get("paragraphs") or [])
+        anchors = [clean_md_text(str(x))[:120] for x in raw_items[:4]]
+        cards.append({
+            "layout": layout_cycle[i % len(layout_cycle)],
+            "title": f"[待 Agent 重写：{clip(str(sec.get('heading', '')), 14)}]",
+            "source_anchors": anchors,
+            "items": [{"head": "[短标题]", "body": "[完整一句人话，零省略号]"}],
+            "source_ref": f"原文章节：{clip(str(sec.get('heading', '')), 28)}",
+        })
+    cards.append({
+        "layout": "verdict",
+        "title": "[待 Agent 重写：一句敢站队的结论]",
+        "bullets": ["[保留优点]", "[坦白局限]"],
+        "cta": "[人人都能接话的一句提问]",
+        "source_ref": "原文结尾段与总结",
+    })
+    return {
+        "mode": "skeleton_only_rewrite_required",
+        "deck_title": doc_title,
+        "xhs_title": "",
+        "theme": theme,
+        "handle": handle,
+        "footer_note": "收藏备用，按需对照执行",
+        "cards": cards,
+    }
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Distill Markdown draft into editable XHS cards.json + caption.md")
+    parser = argparse.ArgumentParser(
+        description="辅助脚本：从 Markdown 提取原文锚点骨架（--skeleton）或快速草拟 cards.json；正式交付请由 Agent 重写文案后再跑 check_xhs_deck.py。"
+    )
     parser.add_argument("input", help="Path to source Markdown file")
     parser.add_argument("-o", "--output", default="out/cards.json", help="Output cards JSON path")
     parser.add_argument("--caption-out", default="", help="Optional caption Markdown output path")
@@ -268,28 +314,33 @@ def main() -> int:
     parser.add_argument(
         "--theme",
         default="editorial-white",
-        choices=["editorial-white", "slate-graphite", "sage-note"],
-        help="Pure-white editorial theme",
+        choices=["editorial-white", "slate-graphite", "sage-note", "ivory-serif"],
+        help="Editorial card theme",
     )
     parser.add_argument("--max-cards", type=int, default=6, help="Total card count target (4..8)")
+    parser.add_argument("--skeleton", action="store_true", help="推荐：仅输出含原文锚点的待重写空骨架，不做正则硬截断")
     args = parser.parse_args()
 
     src = Path(args.input)
     md = src.read_text(encoding="utf-8-sig")
-    deck = build_deck(md, args.handle, args.theme, max(4, min(8, args.max_cards)))
+    if args.skeleton:
+        deck = build_skeleton(md, args.handle, args.theme, max(4, min(8, args.max_cards)))
+    else:
+        deck = build_deck(md, args.handle, args.theme, max(4, min(8, args.max_cards)))
+        print("[WARN] Regex extraction is draft-only. For publish quality, use --skeleton and let the Agent rewrite complete sentences.")
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(deck, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] Wrote deck ({len(deck['cards'])} cards): {out_path}")  # type: ignore[arg-type]
+    print(f"[OK] Wrote {'skeleton' if args.skeleton else 'draft'} ({len(deck['cards'])} cards): {out_path}")  # type: ignore[arg-type]
 
-    if args.caption_out:
+    if args.caption_out and not args.skeleton:
         cap_path = Path(args.caption_out)
         cap_path.parent.mkdir(parents=True, exist_ok=True)
         cap_path.write_text(build_caption(deck), encoding="utf-8")
         print(f"[OK] Wrote caption skeleton: {cap_path}")
 
-    print("[NEXT] Refine card headlines/wording against the source article, then run check_xhs_deck.py.")
+    print("[NEXT] Agent rewrites complete sentences per chart_taxonomy.md, then run check_xhs_deck.py.")
     return 0
 
 
