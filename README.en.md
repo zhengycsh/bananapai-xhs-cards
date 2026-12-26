@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/readme-cover.svg" alt="XHS Card and Cover Studio" width="100%">
+  <img src="./docs/readme-cover.png" alt="XHS Card and Cover Studio" width="100%">
 </p>
 
 <p align="center">

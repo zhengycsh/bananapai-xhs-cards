@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/readme-cover.svg" alt="小红书图卡与 4 尺寸封面工厂" width="100%">
+  <img src="./docs/readme-cover.png" alt="小红书图卡与 4 尺寸封面工厂" width="100%">
 </p>
 
 <p align="center">
