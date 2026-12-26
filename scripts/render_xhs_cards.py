@@ -275,6 +275,7 @@ def render_card_html(card: Dict[str, object], idx: int, total: int, deck: Dict[s
         img_url = e(card.get("image_url", ""))
         cap = e(card.get("caption", ""))
         note = e(card.get("note", ""))
+        note_html = f'<div class="c-ev-note">{note}</div>' if note else ""
         body = (
             '<div class="c-body">'
             f'  <h2 class="c-title">{title}</h2>'
@@ -282,7 +283,7 @@ def render_card_html(card: Dict[str, object], idx: int, total: int, deck: Dict[s
             f'    <img src="{img_url}" alt="{cap or title}" />'
             '  </div>'
             f'  <p class="c-ev-cap">{cap}</p>'
-            f'  {f"<div class=\"c-ev-note\">{note}</div>" if note else ""}'
+            f'  {note_html}'
             '</div>'
         )
         footer = (
@@ -297,6 +298,7 @@ def render_card_html(card: Dict[str, object], idx: int, total: int, deck: Dict[s
         b_lbl = e(card.get("before_label", "改前"))
         a_lbl = e(card.get("after_label", "改后"))
         note = e(card.get("note", ""))
+        note_html = f'<div class="c-ev-note">{note}</div>' if note else ""
         body = (
             '<div class="c-body">'
             f'  <h2 class="c-title c-title-compact">{title}</h2>'
@@ -311,7 +313,7 @@ def render_card_html(card: Dict[str, object], idx: int, total: int, deck: Dict[s
             f'      <img src="{a_url}" alt="{a_lbl}" />'
             '    </div>'
             '  </div>'
-            f'  {f"<div class=\"c-ev-note\">{note}</div>" if note else ""}'
+            f'  {note_html}'
             '</div>'
         )
         footer = (
